@@ -11,10 +11,10 @@
 | 项目 | 内容 |
 |:-----|:-----|
 | 原仓库 | https://github.com/cathrynlavery/diagram-design |
-| 拉取提交 | `d7b0176d7e60c6f2ff54067991491ac7622c81fb` |
-| 提交信息 | chore(release): bump plugin manifests to 2.6.170 |
-| 提交日期 | 2026-11-22 |
-| 拉取日期 | 2026-11-23 |
+| 拉取提交 | `795eec47fd376e5dda0b9e056a49520060cd2f13` |
+| 提交信息 | chore(release): bump plugin manifests to 2.6.181 |
+| 提交日期 | 2026-11-26 |
+| 拉取日期 | 2026-11-30 |
 | 技能版本 | 2.6（见 `SKILL.md` 的 metadata.version） |
 | 许可证 | MIT（见本目录 [LICENSE](./LICENSE)） |
 
@@ -23,8 +23,8 @@
 ## 三、 目录结构
 
 - `SKILL.md`：技能入口说明
-- `assets/`：242 个图表模板 HTML
-- `references/`：70 个图表类型参考文档
+- `assets/`：245 个图表模板 HTML
+- `references/`：71 个图表类型参考文档
 - `scripts/`：辅助脚本
 
 ## 四、 更新方法
