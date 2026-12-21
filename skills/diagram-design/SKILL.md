@@ -12,6 +12,8 @@ Create diagrams as self-contained HTML files with inline SVG and an editorial de
 
 Fifty-four visual types. Semantic patterns describe behavior; type references describe layout.
 
+**Two script locations.** Twelve helpers ship *inside* this skill, and their commands say "from the installed skill directory": `self_check.py`, `verify_geometry.py`, `verify_problem_investigation.py`, `export_svg.py`, `export_png.py`, `export_pdf.py`, `report_issue.py`, `drawio_extract.py`, `mermaid_extract.py`, `excalidraw_extract.py`, `plantuml_extract.py`, and `mcp_server.py`, all under `scripts/`. Other helpers a reference names — the per-type `verify-*` checkers, their `test-verify-*` suites, and the `lint-*` and `build-*` helpers — live only in the **repository checkout**. Never type a bare one of those paths from a skill directory.
+
 ---
 
 ## 0. First-time setup — style guide gate
@@ -360,7 +362,7 @@ Set these four import decisions **before** drawing. Full spec: [output-spec.md](
 |---|---|---|
 | **Format** | `html` · `svg` · `png` · `html+png` | `html` |
 | **Size** | `doc-inline` · `doc-wide` · `slide-16x9` · `slide-4x3` · `social-og` · `social-square` · `print-a4-landscape` · `print-a3-landscape` · `print-letter-landscape` · `fit` | `doc-inline` |
-| **Detail** | `faithful` (≤24 nodes, zoned) · `balanced` (≤12) · `simplified` (≤7) | `balanced` |
+| **Detail** | `faithful` (≤24 nodes, zoned) · `balanced` (≤9) · `simplified` (≤7) | `balanced` |
 | **Audience** | `engineer` · `mixed` · `executive` — governs wording, not count | `mixed` |
 
 The size preset sets the `viewBox` **and** the type ramp; `faithful` is the only exemption from the §7 budget — zoned above 9 nodes, split above 24. The §6 connector rules never relax.

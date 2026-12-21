@@ -11,10 +11,10 @@
 | 项目 | 内容 |
 |:-----|:-----|
 | 原仓库 | https://github.com/cathrynlavery/diagram-design |
-| 拉取提交 | `049fc8b58d4063bf6727c540805edfcf9fe1ad44` |
-| 提交信息 | chore(release): bump plugin manifests to 2.6.249 |
-| 提交日期 | 2026-12-13 |
-| 拉取日期 | 2026-12-14 |
+| 拉取提交 | `95425ddeaa260935288e498ac36f1a8a7cbd90e6` |
+| 提交信息 | chore(release): bump plugin manifests to 2.6.275 |
+| 提交日期 | 2026-12-19 |
+| 拉取日期 | 2026-12-21 |
 | 技能版本 | 2.6（见 `SKILL.md` 的 metadata.version） |
 | 许可证 | MIT（见本目录 [LICENSE](./LICENSE)） |
 
