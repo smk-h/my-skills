@@ -43,7 +43,7 @@ Windows 下使用 `windows-skills.ps1`（Junction，无需管理员权限），L
 ./windows-skills.ps1 -update          # 仓库改动后刷新本地镜像（agent 即时生效）
 ./windows-skills.ps1 -status          # 查看链接矩阵
 ./windows-skills.ps1 -link claude     # 仅链接 Claude Code
-./windows-skills.ps1 -unlink roo      # 删除 RooCode 的链接（仅删链接，源不动）
+./windows-skills.ps1 -unlink codex    # 删除 Codex 的链接（仅删链接，源不动）
 ```
 
 **Linux / macOS**（使用 `linux-skills.sh`，通过符号链接 `ln -s`）：
@@ -53,7 +53,7 @@ Windows 下使用 `windows-skills.ps1`（Junction，无需管理员权限），L
 ./linux-skills.sh update              # 仓库改动后刷新本地镜像
 ./linux-skills.sh status              # 查看链接矩阵
 ./linux-skills.sh link claude         # 仅链接 Claude Code
-./linux-skills.sh unlink roo          # 删除 RooCode 的链接
+./linux-skills.sh unlink codex        # 删除 Codex 的链接
 ```
 
 | 命令 | 作用 |
@@ -65,7 +65,7 @@ Windows 下使用 `windows-skills.ps1`（Junction，无需管理员权限），L
 | `list` / `-l` | 列出已安装 skills（带 link/copy 标记） |
 | `status` / `-status` | 显示链接状态矩阵 |
 
-> 支持的 agent 工具：`claude`、`roo`、`zcode`、`opencode`、`codebuddy`、`codex`、`dsh`（DeepSeek Harness，安装到 `~/.dsh/skills`）、`workbuddy`（WorkBuddy，安装到 `~/.workbuddy/skills`）。
+> 支持的 agent 工具：`claude`、`zcode`、`opencode`、`codebuddy`、`codex`、`dsh`（DeepSeek Harness，安装到 `~/.dsh/skills`）、`workbuddy`（WorkBuddy，安装到 `~/.workbuddy/skills`）。
 
 ### 2. 使用 npx skills add 安装
 

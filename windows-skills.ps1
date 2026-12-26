@@ -1,6 +1,6 @@
 ﻿# ========================================================
 # Skills Manager for AI Extensions (Windows, Junction mode)
-# Manage skills for Claude Code / RooCode / ZCode / OpenCode / CodeBuddy / Codex / DeepSeek Harness / WorkBuddy.
+# Manage skills for Claude Code / ZCode / OpenCode / CodeBuddy / Codex / DeepSeek Harness / WorkBuddy.
 #
 # Topology (decouples repo path from agent links):
 #   repo skills/  ──[update copy]──▶  %USERPROFILE%\.smskills\  ──[link Junction]──▶  each agent tool
@@ -24,7 +24,7 @@
 #   -unlink <tool>  Remove junctions from a tool (only links to ~/.smskills)
 #   -d      <tool>  Alias of -unlink
 #
-#   <tool> values: claude, roo, zcode, opencode, codebuddy, codex, dsh, workbuddy, all
+#   <tool> values: claude, zcode, opencode, codebuddy, codex, dsh, workbuddy, all
 # ========================================================
 
 [CmdletBinding()]
@@ -35,11 +35,11 @@ param(
     [switch]$update,
     [switch]$install,
     [switch]$f,
-    [ValidateSet("claude", "roo", "zcode", "opencode", "codebuddy", "codex", "dsh", "workbuddy", "all")]
+    [ValidateSet("claude", "zcode", "opencode", "codebuddy", "codex", "dsh", "workbuddy", "all")]
     [string]$d,
-    [ValidateSet("claude", "roo", "zcode", "opencode", "codebuddy", "codex", "dsh", "workbuddy", "all")]
+    [ValidateSet("claude", "zcode", "opencode", "codebuddy", "codex", "dsh", "workbuddy", "all")]
     [string]$unlink,
-    [ValidateSet("claude", "roo", "zcode", "opencode", "codebuddy", "codex", "dsh", "workbuddy", "all")]
+    [ValidateSet("claude", "zcode", "opencode", "codebuddy", "codex", "dsh", "workbuddy", "all")]
     [string]$link
 )
 
@@ -61,7 +61,6 @@ $script:mirrorPath = Join-Path $env:USERPROFILE ".smskills"
 # Tool table: key -> @{ Path=install dir; Name=display name }
 $script:tools = [ordered]@{
     claude    = @{ Path = Join-Path $env:USERPROFILE ".claude\skills";            Name = "Claude Code" }
-    roo       = @{ Path = Join-Path $env:USERPROFILE ".roo\skills";               Name = "RooCode" }
     zcode     = @{ Path = Join-Path $env:USERPROFILE ".zcode\skills";             Name = "ZCode" }
     opencode  = @{ Path = Join-Path $env:USERPROFILE ".config\opencode\skills";   Name = "OpenCode" }
     codebuddy = @{ Path = Join-Path $env:USERPROFILE ".codebuddy\skills";         Name = "CodeBuddy" }
@@ -459,14 +458,14 @@ function Show-Help {
     Write-Host "    -unlink <tool>    Remove junctions to ~/.smskills (other links untouched)"
     Write-Host "    -d      <tool>    Alias of -unlink"
     Write-Host ""
-    Write-Host "  Tools: claude, roo, zcode, opencode, codebuddy, codex, dsh, workbuddy, all"
+    Write-Host "  Tools: claude, zcode, opencode, codebuddy, codex, dsh, workbuddy, all"
     Write-Host ""
     Write-Host "  Examples:" -ForegroundColor White
     Write-Host "    ./windows-skills.ps1 -install         # first setup: mirror + link all"
     Write-Host "    ./windows-skills.ps1 -update          # after repo changes, refresh mirror"
     Write-Host "    ./windows-skills.ps1 -link all -f     # force replace existing copies"
     Write-Host "    ./windows-skills.ps1 -status          # see link matrix"
-    Write-Host "    ./windows-skills.ps1 -unlink roo      # remove RooCode links"
+    Write-Host "    ./windows-skills.ps1 -unlink claude   # remove Claude Code links"
     Write-Host ""
 }
 

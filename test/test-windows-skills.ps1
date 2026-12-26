@@ -33,7 +33,6 @@ $script:repoSkills = Join-Path $script:repoRoot "skills"
 $script:mirror     = Join-Path $env:USERPROFILE ".smskills"
 $script:tools = @{
     claude   = Join-Path $env:USERPROFILE ".claude\skills"
-    roo      = Join-Path $env:USERPROFILE ".roo\skills"
     zcode    = Join-Path $env:USERPROFILE ".zcode\skills"
     opencode = Join-Path $env:USERPROFILE ".config\opencode\skills"
     codebuddy = Join-Path $env:USERPROFILE ".codebuddy\skills"
@@ -49,7 +48,7 @@ if (Test-Path -LiteralPath $script:repoSkills) {
         Select-Object -ExpandProperty Name | Sort-Object
 }
 $script:skillCount = $script:skillNames.Count
-$script:toolKeys = @("claude", "roo", "zcode", "opencode", "codebuddy", "codex", "dsh", "workbuddy")
+$script:toolKeys = @("claude", "zcode", "opencode", "codebuddy", "codex", "dsh", "workbuddy")
 
 # 计数器
 $script:pass = 0
@@ -283,7 +282,7 @@ function Run-Tests {
     Start-Group "4. -l (列表)"
     $out = Invoke-Target -Arguments @("-l")
     # 用实际显示名匹配 (大小写不敏感)
-    $displayNames = @("Claude Code", "RooCode", "ZCode", "OpenCode", "CodeBuddy", "Codex", "DeepSeek Harness", "WorkBuddy")
+    $displayNames = @("Claude Code", "ZCode", "OpenCode", "CodeBuddy", "Codex", "DeepSeek Harness", "WorkBuddy")
     Assert-Case "list 含所有工具显示名" {
         $lower = $out.ToLower()
         $ok = $true
@@ -380,9 +379,9 @@ function Run-Tests {
     $claudeOrphan = Join-Path $script:tools['claude'] $orphanName
     New-Item -ItemType Junction -Path $claudeOrphan -Target $orphan | Out-Null
     # 造同名真实目录: 应被保护, 不被误删
-    $rooOrphan = Join-Path $script:tools['roo'] $orphanName
-    New-Item -Path $rooOrphan -ItemType Directory -Force | Out-Null
-    "keep" | Out-File -LiteralPath (Join-Path $rooOrphan "keep.txt") -Encoding UTF8
+    $codexOrphan = Join-Path $script:tools['codex'] $orphanName
+    New-Item -Path $codexOrphan -ItemType Directory -Force | Out-Null
+    "keep" | Out-File -LiteralPath (Join-Path $codexOrphan "keep.txt") -Encoding UTF8
 
     $beforeCnt = @(Get-ChildItem -LiteralPath $script:mirror -Directory -Force).Count
     Write-Diag "造孤儿前 mirror skill 数: $beforeCnt"
@@ -403,8 +402,8 @@ function Run-Tests {
             -not (Test-PathEntryExists $claudeOrphan)
         }
         # 安全性: 同名真实目录不得被删除
-        Assert-Case "update 不误删同名真实目录 (roo)" {
-            Test-Path -LiteralPath (Join-Path $rooOrphan "keep.txt")
+        Assert-Case "update 不误删同名真实目录 (codex)" {
+            Test-Path -LiteralPath (Join-Path $codexOrphan "keep.txt")
         }
         # 安全性: 正常技能链接不受影响
         Assert-Case "update 后正常技能链接未被误删" {
@@ -416,7 +415,7 @@ function Run-Tests {
         }
     } finally {
         # 清理本次注入的测试残留, 保持环境干净
-        if (Test-PathEntryExists $rooOrphan) { Remove-Item -LiteralPath $rooOrphan -Recurse -Force -ErrorAction SilentlyContinue }
+        if (Test-PathEntryExists $codexOrphan) { Remove-Item -LiteralPath $codexOrphan -Recurse -Force -ErrorAction SilentlyContinue }
         if (Test-PathEntryExists $claudeOrphan) {
             # 清理失败不应中断整套用例, 故兜底捕获
             try { [System.IO.Directory]::Delete($claudeOrphan, $false) }

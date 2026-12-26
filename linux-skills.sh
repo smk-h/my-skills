@@ -49,7 +49,6 @@ dim()     { echo -e "\e[90m$@\e[0m"; }
 # ========================================================
 declare -A TOOLS
 TOOLS[claude]="${HOME}/.claude/skills|Claude Code"
-TOOLS[roo]="${HOME}/.roo/skills|RooCode"
 TOOLS[zcode]="${HOME}/.zcode/skills|ZCode"
 TOOLS[opencode]="${HOME}/.config/opencode/skills|OpenCode"
 TOOLS[codebuddy]="${HOME}/.codebuddy/skills|CodeBuddy"
@@ -58,7 +57,7 @@ TOOLS[dsh]="${HOME}/.dsh/skills|DeepSeek Harness"
 TOOLS[workbuddy]="${HOME}/.workbuddy/skills|WorkBuddy"
 
 # 工具标识顺序
-TOOL_KEYS=("claude" "roo" "zcode" "opencode" "codebuddy" "codex" "dsh" "workbuddy")
+TOOL_KEYS=("claude" "zcode" "opencode" "codebuddy" "codex" "dsh" "workbuddy")
 
 # 查表
 get_tool_path() { local e="${TOOLS[$1]}"; echo "${e%%|*}"; }
@@ -450,7 +449,7 @@ usage() {
   ./${SCRIPT_NAME} update          # 仓库改动后，刷新本地镜像（agent 即时生效）
   ./${SCRIPT_NAME} link all force  # 强制用软链替换已存在的真实目录
   ./${SCRIPT_NAME} status          # 查看链接矩阵
-  ./${SCRIPT_NAME} unlink roo      # 删除 RooCode 的软链接
+  ./${SCRIPT_NAME} unlink codex    # 删除 Codex 的软链接
 EOF
 }
 

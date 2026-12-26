@@ -38,14 +38,13 @@ MIRROR="${HOME}/.smskills"
 
 declare -A TOOLS
 TOOLS[claude]="${HOME}/.claude/skills"
-TOOLS[roo]="${HOME}/.roo/skills"
 TOOLS[zcode]="${HOME}/.zcode/skills"
 TOOLS[opencode]="${HOME}/.config/opencode/skills"
 TOOLS[codebuddy]="${HOME}/.codebuddy/skills"
 TOOLS[codex]="${HOME}/.codex/skills"
 TOOLS[dsh]="${HOME}/.dsh/skills"
 TOOLS[workbuddy]="${HOME}/.workbuddy/skills"
-TOOL_KEYS=("claude" "roo" "zcode" "opencode" "codebuddy" "codex" "dsh" "workbuddy")
+TOOL_KEYS=("claude" "zcode" "opencode" "codebuddy" "codex" "dsh" "workbuddy")
 
 # 技能列表：动态扫描仓库 skills/ 目录下的子目录（不硬编码）
 # 每个子目录视为一个 skill
@@ -285,7 +284,7 @@ run_tests() {
     # --------------------------------------------------------
     c_group "4. list (列表)"
     out=$(invoke_target list)
-    DISPLAY_NAMES=("Claude Code" "RooCode" "ZCode" "OpenCode" "CodeBuddy" "Codex" "DeepSeek Harness" "WorkBuddy")
+    DISPLAY_NAMES=("Claude Code" "ZCode" "OpenCode" "CodeBuddy" "Codex" "DeepSeek Harness" "WorkBuddy")
     check_list_tools() {
         local n ok=1 lower
         lower=$(echo "$out" | tr 'A-Z' 'a-z')
@@ -394,8 +393,8 @@ run_tests() {
     # 造悬空软链：模拟「该孤儿技能此前已被 link 到 agent」
     ln -s "${MIRROR}/${orphan_name}" "${TOOLS[claude]}/${orphan_name}"
     # 造同名真实目录：应被保护，不被误删
-    mkdir -p "${TOOLS[roo]}/${orphan_name}"
-    echo "keep" > "${TOOLS[roo]}/${orphan_name}/keep.txt"
+    mkdir -p "${TOOLS[codex]}/${orphan_name}"
+    echo "keep" > "${TOOLS[codex]}/${orphan_name}/keep.txt"
 
     local before_cnt=0 n
     for n in $SKILLS; do [ -d "${MIRROR}/${n}" ] && before_cnt=$((before_cnt+1)); done
@@ -425,7 +424,7 @@ run_tests() {
     }
     assert_case "update 后各 agent 无残留失效软链" check_no_dangling
     # 安全性：同名真实目录不得被删除
-    assert_case "update 不误删同名真实目录 (roo)" "[ -f \"${TOOLS[roo]}/${orphan_name}/keep.txt\" ]"
+    assert_case "update 不误删同名真实目录 (codex)" "[ -f \"${TOOLS[codex]}/${orphan_name}/keep.txt\" ]"
     # 安全性：正常技能链接不受影响
     check_normal_links_intact() {
         local s ok=1
@@ -435,7 +434,7 @@ run_tests() {
     assert_case "update 后正常技能链接未被误删" check_normal_links_intact
 
     # 清理本次注入的测试残留，保持环境干净
-    rm -rf "${TOOLS[roo]}/${orphan_name}"
+    rm -rf "${TOOLS[codex]}/${orphan_name}"
     rm -f "${TOOLS[claude]}/${orphan_name}"
 
     # --------------------------------------------------------
