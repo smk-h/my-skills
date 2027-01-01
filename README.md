@@ -19,6 +19,7 @@ skills目录包含技能集合，每个子目录为一个独立技能。
 | [windows-disk-analysis](./skills/windows-disk-analysis/SKILL.md) | 分析 Windows 磁盘空间占用，定位大文件与大目录，标记可安全清理项并生成报告 |
 | [diagram-design](./skills/diagram-design/SKILL.md) | 以品牌化风格绘制 45 类图表（架构图/流程图/时序图/甘特图/象限图等），输出单文件 HTML+SVG，支持 drawio/Mermaid/Excalidraw 导入与 PNG/SVG 导出 |
 | [vitepress-cnb-docs](./skills/vitepress-cnb-docs/SKILL.md) | 初始化 VitePress 文档站（sdoc 目录）并接入 @docs-site/vitepress-theme-cnb 主题，生成 CNB 定时检查并自动更新主题版本的流水线 |
+| [video-ppt-notes](./skills/video-ppt-notes/SKILL.md) | 从视频（本地文件、抖音、B 站等链接）提取口播全文，完整截取每一页 PPT、知识卡片或板书，生成逐页内容总结与字幕对照；支持打字机文字卡片与元素逐个出现的动画 PPT，自带全部处理脚本 |
 
 
 ## 二、安装skills
